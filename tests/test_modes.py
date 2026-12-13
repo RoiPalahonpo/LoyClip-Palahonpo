@@ -1,0 +1,147 @@
+"""離線測試：三種連線模式（免費臨時連線 / 同 Wi-Fi / 自有網域）、設定頁渲染與管理端 API。
+不碰真的剪貼簿、不開對外 tunnel、不改動系統開機啟動。
+用法：python -X utf8 tests/test_modes.py
+"""
+import argparse
+import json
+import sys
+import tempfile
+import threading
+import urllib.error
+import urllib.request
+from pathlib import Path
+
+proj = Path(sys.argv[1]) if len(sys.argv) > 1 else Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(proj))
+
+import app as app_mod  # noqa: E402
+import bridge  # noqa: E402
+import pages  # noqa: E402
+import tunnel as tunnel_mod  # noqa: E402
+
+fails = 0
+
+
+def ok(name, cond, detail=""):
+    global fails
+    fails += not cond
+    print(("PASS " if cond else "FAIL ") + name + (f"\n  {detail}" if detail and not cond else ""))
+
+
+# 1. 電腦端設定頁渲染檢查
+pc_html = pages.pc_setup("https://demo.trycloudflare.com")
+ok("電腦設定頁包含三種連線模式卡片",
+   all(f'data-mode="{m}"' in pc_html for m in ("quick", "lan", "custom")))
+ok("電腦設定頁包含作者署名", "啪啦本舖洛伊" in pc_html and "Palahonpo.com" in pc_html)
+ok("電腦設定頁無未替換佔位符", "__BASE__" not in pc_html and "__INITHOST__" not in pc_html)
+ok("電腦設定頁顯示初始同步網址", "https://demo.trycloudflare.com/sync" in pc_html)
+
+# 2. 手機端設定頁：HTTPS 與 HTTP（同 Wi-Fi）分別正確渲染
+k = "a" * 40
+ph_https = pages.phone_setup("https://abc-xyz.trycloudflare.com", k)
+ok("手機設定頁 HTTPS 保留 https:// 與網頁版推薦標章",
+   "https://abc-xyz.trycloudflare.com/sync" in ph_https
+   and "https://<wbr>abc-xyz.trycloudflare.com<wbr>/sync" in ph_https
+   and "最簡單・30 秒上手" in ph_https)
+ok("手機設定頁包含兩個乾淨版 iCloud 一鍵捷徑按鈕",
+   "b16bd4d6868f41a083b4151a730e6b48" in ph_https
+   and "20a79932e239460ea190fef7e5082408" in ph_https)
+
+ph_http = pages.phone_setup("http://192.168.1.50:8790", k)
+ok("手機設定頁同 Wi-Fi 模式保留 http://（不誤寫成 https）",
+   "http://192.168.1.50:8790/sync" in ph_http
+   and "http://<wbr>192.168.1.50:8790<wbr>/sync" in ph_http
+   and "https://<wbr>192.168.1.50:8790" not in ph_http)
+ok("手機設定頁同 Wi-Fi 模式標記 iPhone 捷徑推薦並附網頁版提醒",
+   "此模式推薦" in ph_http and "貼上框" in ph_http)
+
+# 3. 網域清理與防呆
+ok("clean_hostname 正規化大寫與前綴",
+   tunnel_mod.clean_hostname("  HTTPS://Clip.Example.COM/sync ") == "clip.example.com")
+bad_ok = True
+for bad in ("", "localhost", "not a host", "http://127.0.0.1", "../evil.com"):
+    try:
+        tunnel_mod.clean_hostname(bad)
+        bad_ok = False
+    except ValueError:
+        pass
+ok("clean_hostname 正確拒絕不合法網域", bad_ok)
+
+# 4. 區網候選位址格式
+cands = app_mod.detect_lan_candidates(18790)
+ok("detect_lan_candidates 回傳結構正確",
+   isinstance(cands, list) and all({"host", "url", "label"} <= set(c) for c in cands))
+
+# 5. App 實體在獨立暫存資料夾與高位 port 測試動態切換模式（不影響線上版）
+tmp = Path(tempfile.mkdtemp(prefix="clip-bridge-modes-"))
+app_mod.use_data_dir(tmp)
+(tmp / "config.json").write_text(json.dumps({
+    "connection_mode": "quick",
+    "public_port": 19790,
+    "admin_port": 19791,
+    "metrics_port": 19792,
+}), encoding="utf-8")
+
+args = argparse.Namespace(headless=True, no_tunnel=True, autostart=False, data_dir=tmp)
+inst = app_mod.App(args)
+inst.start_core()
+
+
+def req(url, method="GET", payload=None):
+    data = json.dumps(payload).encode("utf-8") if payload is not None else None
+    headers = {"Content-Type": "application/json"} if data is not None else {}
+    r = urllib.request.Request(url, data=data, headers=headers, method=method)
+    try:
+        with urllib.request.urlopen(r, timeout=5) as resp:
+            return resp.status, resp.read().decode("utf-8")
+    except urllib.error.HTTPError as e:
+        return e.code, e.read().decode("utf-8")
+
+
+try:
+    adm = inst.setup_url()
+    code, body = req(adm)
+    ok("本機設定頁回傳 200 HTML", code == 200 and "第一步：選擇連線方式" in body)
+
+    code, body = req(adm + "status")
+    st = json.loads(body)
+    ok("status 回傳預設為 quick 模式", code == 200 and st["connection_mode"] == "quick")
+
+    code, body = req(adm + "pair", "POST", {})
+    ok("quick 模式未取得網址前 pair 回傳 409 提示", code == 409 and "準備中" in body)
+
+    # 切換到同 Wi-Fi 模式（動態改綁 0.0.0.0）
+    code, body = req(adm + "mode", "POST", {"mode": "lan", "lan_host": "127.0.0.1"})
+    ok("POST /mode 切換成 lan 成功", code == 200 and json.loads(body)["mode"] == "lan", body)
+
+    code, body = req(adm + "status")
+    st = json.loads(body)
+    ok("切到 lan 後 public_base 為 http://127.0.0.1:<port>",
+       st["connection_mode"] == "lan" and st["public_base"].startswith("http://127.0.0.1:"),
+       str(st))
+
+    code, body = req(adm + "pair", "POST", {})
+    pair_res = json.loads(body)
+    ok("lan 模式 pair 立即產出 SVG 條碼", code == 200 and "<svg" in pair_res.get("svg", ""))
+
+    # 透過公開 port 打開手機設定頁與 /health
+    code, body = req(f"http://127.0.0.1:{inst._public_port}/health")
+    ok("lan 模式下 /health 正常回應 ok", code == 200 and body == "ok")
+
+    code, body = req(pair_res["url"])
+    ok("透過條碼網址開啟手機設定頁成功", code == 200 and "設定手機" in body and "此模式推薦" in body)
+
+    # 切換設定開關
+    code, body = req(adm + "toggle", "POST", {"key": "notify", "value": False})
+    ok("POST /toggle 可即時關閉通知並寫入 config.json",
+       code == 200 and json.loads((tmp / "config.json").read_text(encoding="utf-8"))["notify"] is False)
+
+    # 切回 quick 模式（動態切回 127.0.0.1）
+    code, body = req(adm + "mode", "POST", {"mode": "quick"})
+    ok("切回 quick 模式成功且本機 /health 仍正常",
+       code == 200 and req(f"http://127.0.0.1:{inst._public_port}/health")[0] == 200)
+finally:
+    inst.stop_core()
+
+print("\n全部通過" if not fails else f"\n{fails} 項失敗")
+sys.exit(1 if fails else 0)

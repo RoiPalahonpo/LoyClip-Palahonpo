@@ -1,0 +1,20 @@
+# 每台電腦自己的設定與祕密，不要放進版本控制
+.clip_key
+config.json
+tunnel.yml
+logs/
+*.log
+
+# Python 與打包產物
+.venv/
+.build-venv/
+__pycache__/
+*.pyc
+build/
+dist/
+*.spec
+clip-bridge.ico
+cloudflared.exe
+
+# 測試用的別人網頁樣本
+tests/fixtures/

@@ -1,0 +1,5 @@
+pystray>=0.19.5
+Pillow>=10.0
+qrcode>=7.4
+# 選用：讀 iPhone 相機的 HEIC 照片；沒裝也能處理 PNG、JPEG 等其他格式
+pillow-heif>=0.16
