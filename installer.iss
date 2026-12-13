@@ -1,8 +1,8 @@
-﻿#define MyAppName "手機剪貼簿同步 (clip-bridge)"
-#define MyAppShortName "手機剪貼簿同步"
-#define MyAppVersion "1.0.0"
+﻿#define MyAppName "洛伊手機剪貼簿同步（啪啦本舖 Palahonpo.com）"
+#define MyAppShortName "洛伊手機剪貼簿同步"
+#define MyAppVersion "1.0.4"
 #define MyAppPublisher "啪啦本舖洛伊 Palahonpo.com"
-#define MyAppURL "https://palahonpo.com"
+#define MyAppURL "https://palahonpo.com/clip/"
 #define MyAppExeName "clip-bridge.exe"
 
 [Setup]
@@ -12,6 +12,7 @@ AppVersion={#MyAppVersion}
 AppPublisher={#MyAppPublisher}
 AppPublisherURL={#MyAppURL}
 AppSupportURL={#MyAppURL}
+AppUpdatesURL={#MyAppURL}
 DefaultDirName={localappdata}\clip-bridge
 DefaultGroupName={#MyAppShortName}
 DisableProgramGroupPage=yes
@@ -34,7 +35,7 @@ Name: "chinesetrad"; MessagesFile: "compiler:Default.isl"
 
 [Messages]
 chinesetrad.WelcomeLabel1=歡迎安裝 {#MyAppShortName}
-chinesetrad.WelcomeLabel2=這套免費開源工具讓你的 iPhone / Android 手機與這台 Windows 電腦一鍵互傳文字、格式與照片。%n%n作者：{#MyAppPublisher}%n%n按下「下一步」就能快速安裝，不需要管理員權限，也不會修改系統核心檔案。
+chinesetrad.WelcomeLabel2=這套免費開源工具讓你的 iPhone / Android 手機與這台 Windows 電腦一鍵互傳文字、格式與照片。%n%n作者：{#MyAppPublisher}%n官網：{#MyAppURL}%n%n【免費防盜賣聲明】本工具完全免費、嚴禁商業販售或轉賣！若您是花錢購得，請立即申請退款並認明唯一官方網站 palahonpo.com。
 
 [Tasks]
 Name: "desktopicon"; Description: "在桌面建立捷徑（推薦，點兩下隨時叫出條碼設定頁）"; GroupDescription: "常用設定："
@@ -45,6 +46,7 @@ Source: "dist\clip-bridge\*"; DestDir: "{app}"; Flags: ignoreversion recursesubd
 
 [Icons]
 Name: "{group}\{#MyAppShortName}"; Filename: "{app}\{#MyAppExeName}"
+Name: "{group}\前往官網 Palahonpo.com"; Filename: "{#MyAppURL}"
 Name: "{group}\移除 {#MyAppShortName}"; Filename: "{uninstallexe}"
 Name: "{autodesktop}\{#MyAppShortName}"; Filename: "{app}\{#MyAppExeName}"; Tasks: desktopicon
 

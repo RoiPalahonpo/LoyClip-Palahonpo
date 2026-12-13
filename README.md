@@ -1,6 +1,8 @@
-# 手機剪貼簿同步（clip-bridge）
+# 洛伊手機剪貼簿同步（clip-bridge）
 
-作者：**啪啦本舖洛伊（[Palahonpo.com](https://palahonpo.com)）**
+作者：**啪啦本舖洛伊（[Palahonpo.com/clip](https://palahonpo.com/clip/)）**
+
+> **⚠️ 免費防盜賣聲明**：本工具由 **啪啦本舖洛伊（[https://palahonpo.com/clip/](https://palahonpo.com/clip/)）** 免費開源製作，**僅供個人免費使用，嚴禁任何形式的商業販售、打包轉賣、收費代裝或移除作者署名**！如果您是花錢買來的，代表您遇到不肖盜賣商，請立即要求退款並認明唯一官方網站 **palahonpo.com**。
 
 讓 **iPhone / Android 手機和 Windows 電腦共用剪貼簿**。在手機上按一下，電腦會自動判斷這次要把手機複製的送到電腦，還是把電腦複製的拿回手機；傳反了 1 分鐘內再按一次就立刻反過來！
 
@@ -89,6 +91,6 @@
 - 手機端詳細設定：[docs/phone-setup.md](docs/phone-setup.md)
 - 檔案架構：`app.py`（系統匣、三模式管理與即時剪貼簿監聽）、`bridge.py`（HTTP 服務與自動判斷規則）、`pages.py`（電腦設定頁、手機配對頁、手機網頁版）、`tunnel.py`（免費臨時通道、自有網域通道與一鍵綁定）、`richtext.py`（RTF/HTML 格式保留）、`images.py`（圖片轉正與 HEIC 支援）、`clipboard_win.py`（Windows 剪貼簿與即時事件監聽）。
 
-## 授權
+## 授權與反轉賣條款
 
-程式碼採用 MIT 授權，見 [LICENSE](LICENSE)。預編譯安裝包之第三方元件與授權見 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。
+本專案採用 **啪啦本舖非商業開源授權（個人免費使用・須保留署名・嚴禁商業販售與轉賣）**，詳見 [LICENSE](LICENSE)。商業合作請聯繫 `roi@palahonpo.com`。預編譯安裝包之第三方元件與授權見 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。

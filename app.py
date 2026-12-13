@@ -43,7 +43,8 @@ import clipboard_win  # noqa: E402
 import images  # noqa: E402
 import tunnel as tunnel_mod  # noqa: E402
 
-APP_TITLE = "手機剪貼簿同步"
+APP_TITLE = "洛伊手機剪貼簿同步 · Palahonpo.com"
+OFFICIAL_URL = "https://palahonpo.com/clip/"
 RUN_REG_PATH = r"Software\Microsoft\Windows\CurrentVersion\Run"
 _ASCII_HOST_RE = re.compile(r"^[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?$")
 
@@ -714,6 +715,9 @@ class App:
     def _open_logs(self, *_):
         os.startfile(LOG_DIR)
 
+    def _open_official(self, *_):
+        webbrowser.open(OFFICIAL_URL)
+
     def _quit(self, icon, _item):
         icon.visible = False
         icon.stop()
@@ -814,6 +818,9 @@ class App:
             Item("電腦的圖片存進手機相簿", self._toggle_album, checked=lambda _i: self.cfg.get("image_to_album", True)),
             Item("開機自動啟動", self._toggle_autostart, checked=lambda _i: is_autostart()),
             Item("開啟紀錄資料夾", self._open_logs),
+            Menu.SEPARATOR,
+            Item("啪啦本舖洛伊製作・免費禁止轉賣", None, enabled=False),
+            Item("前往官網 Palahonpo.com/clip", self._open_official),
             Menu.SEPARATOR,
             Item("結束", self._quit),
         )

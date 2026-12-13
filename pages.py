@@ -182,8 +182,12 @@ dd{margin:0;color:var(--ink);font-weight:600;min-width:0}
 .note{margin-top:12px;font-size:15px;color:var(--ok);font-weight:600;min-height:0}
 .offline{display:none;margin-bottom:18px;padding:12px 16px;border-radius:12px;background:var(--bad-bg);color:#7F1414;font-weight:600}
 .offline.show{display:block}
-.trust-foot{text-align:center;font-size:13.5px;color:var(--ink-3);margin-top:22px;line-height:1.6}
-.trust-foot a{color:var(--primary);text-decoration:none;border-bottom:1px dashed var(--caramel)}
+.trust-foot{text-align:center;font-size:13.5px;color:var(--ink-3);margin-top:22px;line-height:1.7;
+  padding:14px 16px;border-radius:14px;background:var(--surface);border:1px solid var(--border)}
+.trust-foot a{color:var(--primary);text-decoration:none;border-bottom:1px dashed var(--caramel);font-weight:700}
+.trust-foot .anti-sell{display:block;margin-top:6px;color:var(--bad);font-weight:700;font-size:13px}
+.brand-badge{display:inline-flex;align-items:center;gap:6px;margin-left:6px;padding:2px 9px;border-radius:999px;
+  font-size:12px;font-weight:700;color:var(--primary);background:var(--pill)}
 @media (max-width:860px){.grid,.modes{grid-template-columns:1fr}}
 @media (max-width:520px){.page{padding:18px 14px 32px}.qr-wrap{grid-template-columns:1fr}.qr{margin:0 auto}}
 """
@@ -192,14 +196,14 @@ PC_HTML = """<!doctype html>
 <html lang="zh-Hant-TW"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex"><meta name="theme-color" content="#FBF6EF">
-<title>手機剪貼簿同步・設定</title>
+<title>洛伊手機剪貼簿同步・啪啦本舖 Palahonpo.com</title>
 <style>__BASE____PC__</style></head>
 <body><div class="page">
 <header>
   __MARK__
-  <div class="titles"><h1>手機剪貼簿同步</h1>
+  <div class="titles"><h1>洛伊手機剪貼簿同步</h1>
     <p class="sub">手機複製文字或圖片按一下就進電腦剪貼簿，電腦複製的也能拿回手機，方向由電腦自動判斷。</p>
-    <p class="brand-tag">啪啦本舖洛伊製作 · <a href="https://palahonpo.com" target="_blank" rel="noopener">Palahonpo.com</a></p></div>
+    <p class="brand-tag">啪啦本舖洛伊製作 · <a href="https://palahonpo.com/clip/" target="_blank" rel="noopener">Palahonpo.com/clip</a><span class="brand-badge">免費工具・嚴禁轉賣</span></p></div>
   <span id="tunnel" class="pill" role="status" aria-live="polite">正在檢查連線…</span>
 </header>
 <div id="offline" class="offline" role="alert">同步程式目前沒在執行。請點兩下桌面圖示（或程式資料夾裡的 clip-bridge.exe / start.bat）重新啟動。</div>
@@ -300,8 +304,9 @@ PC_HTML = """<!doctype html>
 </div>
 
 <p class="trust-foot">
-  開源免費軟體 · 作者：<a href="https://palahonpo.com" target="_blank" rel="noopener">啪啦本舖洛伊（Palahonpo.com）</a><br>
+  啪啦本舖洛伊製作 · 官方唯一網站：<a href="https://palahonpo.com/clip/" target="_blank" rel="noopener">Palahonpo.com/clip</a><br>
   剪貼簿內容只在你的手機與這台電腦之間傳送，不經過開發者伺服器、也不寫進紀錄檔。關掉這個網頁程式還會在右下角運作，再點桌面圖示就能叫回來。
+  <span class="anti-sell">本工具為完全免費開源軟體，嚴禁商業販售、打包轉賣或冒名收費！若你是花錢買來的代表遇到盜賣商，請立即要求退款並認明官網 palahonpo.com。</span>
 </p>
 </div>
 <script>
@@ -607,12 +612,18 @@ PHONE_HTML = """<!doctype html>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex"><meta name="theme-color" content="#FBF6EF">
 <meta name="format-detection" content="telephone=no">
-<title>設定手機</title>
+<title>設定手機｜洛伊手機剪貼簿同步 · Palahonpo.com</title>
 <style>__BASE____PHONE__
 .choice{display:grid;gap:12px}
 .choice .opt-row{display:grid;gap:4px;padding:14px;border-radius:12px;background:var(--input);border:1px solid #ECE0D2}
 .choice .opt-row b{font-size:16px}
 .choice .btn{width:100%;margin-top:8px}
+.pbrand{display:block;font-size:12.5px;font-weight:700;color:var(--primary);margin-top:2px}
+.pbrand a{color:var(--primary);text-decoration:none;border-bottom:1px dashed var(--caramel)}
+.anti-foot{margin-top:10px;padding:10px 12px;border-radius:10px;background:var(--surface);border:1px solid var(--border);
+  font-size:12.5px;color:var(--ink-2);line-height:1.6}
+.anti-foot a{color:var(--primary);font-weight:700;text-decoration:none;border-bottom:1px dashed var(--caramel)}
+.anti-foot b{color:var(--bad)}
 .step-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
 .step-badge{display:inline-flex;align-items:center;padding:3px 10px;border-radius:999px;font-size:12.5px;font-weight:700;
   color:#FFFDF9;background:var(--primary);letter-spacing:.02em;flex:none}
@@ -633,7 +644,7 @@ PHONE_HTML = """<!doctype html>
 .toast.show{opacity:1;transform:translate(-50%,0)}
 </style></head>
 <body><div class="page">
-<header>__MARK__<h1>設定手機</h1></header>
+<header>__MARK__<div><h1>設定手機</h1><span class="pbrand">啪啦本舖洛伊製作 · <a href="https://palahonpo.com/clip/" target="_blank" rel="noopener">Palahonpo.com</a>（免費禁止轉賣）</span></div></header>
 <p class="lead">設好之後按一下就雙向同步：電腦會自動判斷這次是「手機 → 電腦」還是「電腦 → 手機」，傳反了 1 分鐘內再按一次就反轉。</p>
 <div class="stack">
   <section class="card" aria-labelledby="h-way">
@@ -744,6 +755,7 @@ PHONE_HTML = """<!doctype html>
   </details>
 </div>
 <p class="foot">這個頁面 10 分鐘後失效。電腦要開著、右下角的同步程式要在執行，手機才連得到。</p>
+<div class="anti-foot">啪啦本舖洛伊製作 · 官網 <a href="https://palahonpo.com/clip/" target="_blank" rel="noopener">Palahonpo.com/clip</a><br>本工具<b>完全免費、嚴禁商業轉賣或收費</b>；花錢買的都是盜賣，請認明官方網站！</div>
 </div>
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
 <script>
@@ -847,6 +859,7 @@ ol{margin:12px 0 0;padding-left:1.3em;color:var(--ink-2)} li{margin:4px 0}
   <ol><li>在電腦右下角找到剪貼簿同步的圖示，點兩下打開設定頁。</li>
   <li>按「重新產生 QR」，再用手機相機掃一次。</li></ol>
 </div>
+<p class="foot" style="text-align:center;margin-top:16px;font-size:13px;color:var(--ink-3)">啪啦本舖洛伊製作 · <a href="https://palahonpo.com/clip/" style="color:var(--primary)">Palahonpo.com/clip</a>（免費開源・嚴禁轉賣）</p>
 </div></body></html>"""
 
 
@@ -956,14 +969,19 @@ WEB_APP_HTML = """<!doctype html>
 <meta name="format-detection" content="telephone=no">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="剪貼簿">
+<meta name="apple-mobile-web-app-title" content="洛伊剪貼簿">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="manifest" href="/app.webmanifest">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<title>剪貼簿同步</title>
-<style>__BASE____PHONE____APP__</style></head>
+<title>洛伊手機剪貼簿同步 · Palahonpo.com</title>
+<style>__BASE____PHONE____APP__
+.brand-sub{display:block;font-size:12px;font-weight:700;color:var(--primary)}
+.brand-sub a{color:var(--primary);text-decoration:none}
+.anti-mini{font-size:12.5px;color:var(--ink-3);line-height:1.6;padding-top:8px;border-top:1px solid var(--border)}
+.anti-mini a{color:var(--primary);font-weight:700;text-decoration:none}
+</style></head>
 <body><div class="page">
-<header class="bar">__MARK__<h1>剪貼簿同步</h1><span id="net" class="pill" role="status" aria-live="polite">檢查連線</span></header>
+<header class="bar">__MARK__<div style="flex:1;min-width:0"><h1>洛伊剪貼簿同步</h1><span class="brand-sub">啪啦本舖洛伊製作 · <a href="https://palahonpo.com/clip/" target="_blank" rel="noopener">Palahonpo.com</a></span></div><span id="net" class="pill" role="status" aria-live="polite">檢查連線</span></header>
 
 <div id="paired" class="stack" hidden>
   <button id="sync" class="sync" type="button" aria-describedby="sync-s">__SYNC__
@@ -1011,6 +1029,7 @@ WEB_APP_HTML = """<!doctype html>
   <label id="auto-wrap" hidden><input id="auto" type="checkbox">打開這頁就自動同步</label>
   <p>加到主畫面：iPhone 用 Safari 的「分享」→「加入主畫面」；Android 用 Chrome 選單的「加到主畫面」。</p>
   <button id="unpair" class="link" type="button" hidden>解除這支手機的配對</button>
+  <p class="anti-mini">啪啦本舖洛伊製作 · <a href="https://palahonpo.com/clip/" target="_blank" rel="noopener">Palahonpo.com/clip</a><br>完全免費開源工具・嚴禁轉賣或冒名收費，花錢買的都是盜賣。</p>
 </footer>
 </div>
 <script>
@@ -1327,8 +1346,8 @@ WEB_APP_HTML = """<!doctype html>
 </body></html>"""
 
 MANIFEST = {
-    "name": "剪貼簿同步",
-    "short_name": "剪貼簿",
+    "name": "洛伊手機剪貼簿同步 · Palahonpo.com",
+    "short_name": "洛伊剪貼簿",
     "lang": "zh-Hant-TW",
     "start_url": "/app?from=home",
     "scope": "/app",

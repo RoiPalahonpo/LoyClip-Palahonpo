@@ -1,21 +1,47 @@
-MIT License
+﻿啪啦本舖非商業開源授權條款（Non-Commercial Source-Available License）
+Copyright (c) 2026 啪啦本舖洛伊（Palahonpo.com）All Rights Reserved.
 
-Copyright (c) 2026 啪啦本舖洛伊 Palahonpo.com
+官方唯一網站：https://palahonpo.com/clip/
+官方開源倉庫：https://github.com/RoiPalahonpo/clip-bridge
+聯絡信箱：roi@palahonpo.com
 
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
+======================================================================
+一、你可以免費做的事（個人與非商業用途）
+======================================================================
+1. 個人免費下載、安裝、使用本軟體（洛伊手機剪貼簿同步 / clip-bridge）。
+2. 檢視、學習原始碼，或為個人使用目的自行修改與重新編譯。
+3. 在「完全免費」且「完整保留原作者署名（啪啦本舖洛伊 Palahonpo.com）
+   與官方網址（https://palahonpo.com/clip/）」的前提下分享給親友。
 
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
+======================================================================
+二、嚴格禁止事項（禁止商業濫用與轉賣）
+======================================================================
+未經「啪啦本舖洛伊（啪啦數位工作室）」事前書面授權，嚴禁以下行為：
+1. 任何形式的商業販售、轉賣、租賃、收費代安裝，或將本軟體（含原始碼、
+   執行檔、安裝包、捷徑範本或教學圖）納入付費資源包、付費課程附贈品、
+   付費會員群或任何營利服務中變相收費。
+2. 移除、隱藏、竄改本軟體介面、安裝精靈、網頁、原始碼或文件中的
+   「啪啦本舖」「洛伊」「Palahonpo.com」署名、版權宣告與防轉賣聲明。
+3. 冒用他人名義重新打包上架至蝦皮、露天、賣貨便、淘寶、閒魚或任何
+   電商／社群平台進行販售或引流收費。
 
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
+如果您是透過任何付費管道取得本工具，代表您遇到未經授權的盜賣商，
+請立即要求對方退款並認明唯一官方免費下載處：https://palahonpo.com/clip/
+
+======================================================================
+三、免責聲明（Disclaimer）
+======================================================================
+本軟體依「現狀（AS IS）」免費提供，不附帶任何明示或默示保證。因使用
+或無法使用本軟體所生之任何直接或間接損害，作者不負賠償責任。
+
+======================================================================
+English Summary (Non-Commercial Attribution Required)
+======================================================================
+Copyright (c) 2026 Pala Honpo / Loy (https://palahonpo.com/clip/).
+
+Free for personal, non-commercial use, inspection, and sharing with clear
+attribution to "啪啦本舖洛伊 Palahonpo.com" (https://palahonpo.com/clip/).
+Commercial use, resale, paid redistribution, inclusion in paid bundles or
+memberships, and removal or alteration of brand attribution and notices are
+strictly prohibited without prior written permission from roi@palahonpo.com.
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND.

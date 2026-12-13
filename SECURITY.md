@@ -1,6 +1,8 @@
 ﻿# 隱私安全與防毒驗證說明
 
-作者：**啪啦本舖洛伊（[Palahonpo.com](https://palahonpo.com)）**
+作者：**啪啦本舖洛伊（[Palahonpo.com/clip](https://palahonpo.com/clip/)）**
+
+> 本工具完全免費開源、僅供個人非商業使用，嚴禁轉賣或冒名收費。官方唯一網站：[https://palahonpo.com/clip/](https://palahonpo.com/clip/)。
 
 下載網路上的免費小工具，大家最擔心的就是「會不會偷看我的剪貼簿？」和「會不會有毒？」。這份文件用最直接、可自己檢查的方式說明這個程式怎麼運作，以及你可以怎麼親自驗證。
 
