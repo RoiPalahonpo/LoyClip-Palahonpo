@@ -1,4 +1,4 @@
-# 洛伊手機剪貼簿同步（clip-bridge）
+# 洛伊剪貼簿 啪啦本舖（clip-bridge）
 
 作者：**啪啦本舖洛伊（[Palahonpo.com/clip](https://palahonpo.com/clip/)）**
 
@@ -17,7 +17,7 @@
 
 ## 新手最簡單用法（3 步開始用！）
 
-1. 到右側 **Releases** 頁面下載 **`clip-bridge-Setup.exe`**（一鍵安裝檔；喜歡免安裝也可下載 `clip-bridge-portable-win64.zip`）。
+1. 到右側 **Releases** 頁面下載 **`洛伊剪貼簿 啪啦本舖-安裝版.exe`**（一鍵安裝檔；喜歡免安裝也可下載 `洛伊剪貼簿 啪啦本舖-免安裝版.zip`）。
    - *小提醒*：第一次執行如果 Windows 跳出藍色視窗「Windows 已保護您的電腦」，點「**其他資訊**」→「**仍要執行**」即可（我們沒花錢買付費簽章，安全與防毒驗證請看 [SECURITY.md](SECURITY.md)）。
 2. 點兩下「下一步 → 完成」裝好後，瀏覽器會自動打開設定頁，等約 5～10 秒會自動亮綠燈並出現 **QR 條碼**。
 3. **用手機相機掃條碼**打開手機設定頁：
@@ -78,7 +78,7 @@
 .\build_release.ps1
 ```
 
-若本機有安裝 [Inno Setup 6](https://jrsoftware.org/isinfo.php)，腳本會同時產出 `dist\clip-bridge-Setup.exe` 與 `dist\clip-bridge-portable-win64.zip`，並自動計算 `dist\SHA256SUMS.txt`。
+若本機有安裝 [Inno Setup 6](https://jrsoftware.org/isinfo.php)，腳本會同時產出 `dist\洛伊剪貼簿 啪啦本舖-安裝版.exe` 與 `dist\洛伊剪貼簿 啪啦本舖-免安裝版.zip`，並自動計算 `dist\SHA256SUMS.txt`。
 
 ### 離線自動化測試與檔案結構
 

@@ -43,7 +43,7 @@ import clipboard_win  # noqa: E402
 import images  # noqa: E402
 import tunnel as tunnel_mod  # noqa: E402
 
-APP_TITLE = "洛伊手機剪貼簿同步 · Palahonpo.com"
+APP_TITLE = "洛伊剪貼簿 啪啦本舖"
 OFFICIAL_URL = "https://palahonpo.com/clip/"
 RUN_REG_PATH = r"Software\Microsoft\Windows\CurrentVersion\Run"
 _ASCII_HOST_RE = re.compile(r"^[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?$")

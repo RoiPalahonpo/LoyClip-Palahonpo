@@ -39,9 +39,9 @@ jobs:
         run: |
           $mp = "$env:ProgramFiles\Windows Defender\MpCmdRun.exe"
           if (Test-Path $mp) {
-            & $mp -Scan -ScanType 3 -File "$PWD\dist\clip-bridge-Setup.exe"
-            if ($LASTEXITCODE -ne 0) { throw "Defender scan flagged Setup.exe ($LASTEXITCODE)" }
-            & $mp -Scan -ScanType 3 -File "$PWD\dist\clip-bridge-portable-win64.zip"
+            & $mp -Scan -ScanType 3 -File "$PWD\dist\洛伊剪貼簿 啪啦本舖-安裝版.exe"
+            if ($LASTEXITCODE -ne 0) { throw "Defender scan flagged installer ($LASTEXITCODE)" }
+            & $mp -Scan -ScanType 3 -File "$PWD\dist\洛伊剪貼簿 啪啦本舖-免安裝版.zip"
             if ($LASTEXITCODE -ne 0) { throw "Defender scan flagged portable zip ($LASTEXITCODE)" }
             Write-Host "Windows Defender scan clean (0 threats)."
           }
@@ -51,8 +51,8 @@ jobs:
         with:
           name: clip-bridge-windows
           path: |
-            dist/clip-bridge-Setup.exe
-            dist/clip-bridge-portable-win64.zip
+            dist/洛伊剪貼簿 啪啦本舖-安裝版.exe
+            dist/洛伊剪貼簿 啪啦本舖-免安裝版.zip
             dist/SHA256SUMS.txt
 
       - name: Create GitHub Release (on tag push)
@@ -61,6 +61,6 @@ jobs:
         with:
           generate_release_notes: true
           files: |
-            dist/clip-bridge-Setup.exe
-            dist/clip-bridge-portable-win64.zip
+            dist/洛伊剪貼簿 啪啦本舖-安裝版.exe
+            dist/洛伊剪貼簿 啪啦本舖-免安裝版.zip
             dist/SHA256SUMS.txt

@@ -196,17 +196,17 @@ PC_HTML = """<!doctype html>
 <html lang="zh-Hant-TW"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex"><meta name="theme-color" content="#FBF6EF">
-<title>洛伊手機剪貼簿同步・啪啦本舖 Palahonpo.com</title>
+<title>洛伊剪貼簿 啪啦本舖 · Palahonpo.com</title>
 <style>__BASE____PC__</style></head>
 <body><div class="page">
 <header>
   __MARK__
-  <div class="titles"><h1>洛伊手機剪貼簿同步</h1>
+  <div class="titles"><h1>洛伊剪貼簿 啪啦本舖</h1>
     <p class="sub">手機複製文字或圖片按一下就進電腦剪貼簿，電腦複製的也能拿回手機，方向由電腦自動判斷。</p>
     <p class="brand-tag">啪啦本舖洛伊製作 · <a href="https://palahonpo.com/clip/" target="_blank" rel="noopener">Palahonpo.com/clip</a><span class="brand-badge">免費工具・嚴禁轉賣</span></p></div>
   <span id="tunnel" class="pill" role="status" aria-live="polite">正在檢查連線…</span>
 </header>
-<div id="offline" class="offline" role="alert">同步程式目前沒在執行。請點兩下桌面圖示（或程式資料夾裡的 clip-bridge.exe / start.bat）重新啟動。</div>
+<div id="offline" class="offline" role="alert">同步程式目前沒在執行。請點兩下桌面圖示（或程式資料夾裡的 洛伊剪貼簿 啪啦本舖.exe / start.bat）重新啟動。</div>
 
 <div class="stack-main">
   <section class="card" aria-labelledby="h-mode">
@@ -612,7 +612,7 @@ PHONE_HTML = """<!doctype html>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex"><meta name="theme-color" content="#FBF6EF">
 <meta name="format-detection" content="telephone=no">
-<title>設定手機｜洛伊手機剪貼簿同步 · Palahonpo.com</title>
+<title>設定手機｜洛伊剪貼簿 啪啦本舖</title>
 <style>__BASE____PHONE__
 .choice{display:grid;gap:12px}
 .choice .opt-row{display:grid;gap:4px;padding:14px;border-radius:12px;background:var(--input);border:1px solid #ECE0D2}
@@ -644,7 +644,7 @@ PHONE_HTML = """<!doctype html>
 .toast.show{opacity:1;transform:translate(-50%,0)}
 </style></head>
 <body><div class="page">
-<header>__MARK__<div><h1>設定手機</h1><span class="pbrand">啪啦本舖洛伊製作 · <a href="https://palahonpo.com/clip/" target="_blank" rel="noopener">Palahonpo.com</a>（免費禁止轉賣）</span></div></header>
+<header>__MARK__<div><h1>洛伊剪貼簿 啪啦本舖</h1><span class="pbrand">設定手機 · <a href="https://palahonpo.com/clip/" target="_blank" rel="noopener">Palahonpo.com</a>（免費禁止轉賣）</span></div></header>
 <p class="lead">設好之後按一下就雙向同步：電腦會自動判斷這次是「手機 → 電腦」還是「電腦 → 手機」，傳反了 1 分鐘內再按一次就反轉。</p>
 <div class="stack">
   <section class="card" aria-labelledby="h-way">
@@ -846,7 +846,7 @@ EXPIRED_HTML = """<!doctype html>
 <html lang="zh-Hant-TW"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex"><meta name="theme-color" content="#FBF6EF">
-<title>設定連結已失效</title>
+<title>設定連結已失效｜洛伊剪貼簿 啪啦本舖</title>
 <style>__BASE__
 .page{max-width:560px;margin:0 auto;padding:max(24px,env(safe-area-inset-top)) 16px 32px}
 header{display:flex;gap:12px;align-items:center;margin-bottom:14px}
@@ -969,11 +969,11 @@ WEB_APP_HTML = """<!doctype html>
 <meta name="format-detection" content="telephone=no">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="洛伊剪貼簿">
+<meta name="apple-mobile-web-app-title" content="洛伊剪貼簿 啪啦本舖">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="manifest" href="/app.webmanifest">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<title>洛伊手機剪貼簿同步 · Palahonpo.com</title>
+<title>洛伊剪貼簿 啪啦本舖</title>
 <style>__BASE____PHONE____APP__
 .brand-sub{display:block;font-size:12px;font-weight:700;color:var(--primary)}
 .brand-sub a{color:var(--primary);text-decoration:none}
@@ -981,7 +981,7 @@ WEB_APP_HTML = """<!doctype html>
 .anti-mini a{color:var(--primary);font-weight:700;text-decoration:none}
 </style></head>
 <body><div class="page">
-<header class="bar">__MARK__<div style="flex:1;min-width:0"><h1>洛伊剪貼簿同步</h1><span class="brand-sub">啪啦本舖洛伊製作 · <a href="https://palahonpo.com/clip/" target="_blank" rel="noopener">Palahonpo.com</a></span></div><span id="net" class="pill" role="status" aria-live="polite">檢查連線</span></header>
+<header class="bar">__MARK__<div style="flex:1;min-width:0"><h1>洛伊剪貼簿 啪啦本舖</h1><span class="brand-sub">啪啦本舖洛伊製作 · <a href="https://palahonpo.com/clip/" target="_blank" rel="noopener">Palahonpo.com</a></span></div><span id="net" class="pill" role="status" aria-live="polite">檢查連線</span></header>
 
 <div id="paired" class="stack" hidden>
   <button id="sync" class="sync" type="button" aria-describedby="sync-s">__SYNC__
@@ -1346,8 +1346,8 @@ WEB_APP_HTML = """<!doctype html>
 </body></html>"""
 
 MANIFEST = {
-    "name": "洛伊手機剪貼簿同步 · Palahonpo.com",
-    "short_name": "洛伊剪貼簿",
+    "name": "洛伊剪貼簿 啪啦本舖",
+    "short_name": "洛伊剪貼簿 啪啦本舖",
     "lang": "zh-Hant-TW",
     "start_url": "/app?from=home",
     "scope": "/app",

@@ -75,12 +75,13 @@ if (Test-Path $testModes) {
     if ($LASTEXITCODE) { throw "test_modes.py 失敗" }
 }
 
-Write-Host "使用 PyInstaller 打包 clip-bridge.exe（--onedir）…"
+$appDisplayName = "洛伊剪貼簿 啪啦本舖"
+Write-Host "使用 PyInstaller 打包 $appDisplayName.exe（--onedir）…"
 if (Test-Path (Join-Path $root "build")) { Remove-Item (Join-Path $root "build") -Recurse -Force }
 if (Test-Path (Join-Path $root "dist")) { Remove-Item (Join-Path $root "dist") -Recurse -Force }
 
 & $vpy -m PyInstaller --noconfirm --clean --onedir --noconsole `
-    --name "clip-bridge" `
+    --name $appDisplayName `
     --icon (Join-Path $root "clip-bridge.ico") `
     --contents-directory "_internal" `
     --collect-all pystray `
@@ -88,7 +89,7 @@ if (Test-Path (Join-Path $root "dist")) { Remove-Item (Join-Path $root "dist") -
     (Join-Path $root "app.py")
 if ($LASTEXITCODE) { throw "PyInstaller 打包失敗" }
 
-$bundleDir = Join-Path $root "dist\clip-bridge"
+$bundleDir = Join-Path $root "dist\$appDisplayName"
 Copy-Item $cfTarget (Join-Path $bundleDir "cloudflared.exe") -Force
 Copy-Item (Join-Path $root "LICENSE") (Join-Path $bundleDir "LICENSE.txt") -Force
 Copy-Item (Join-Path $root "THIRD_PARTY_NOTICES.md") (Join-Path $bundleDir "THIRD_PARTY_NOTICES.md") -Force
@@ -96,15 +97,19 @@ Copy-Item (Join-Path $root "SECURITY.md") (Join-Path $bundleDir "SECURITY.md") -
 
 $quickStart = @"
 ==========================================
-  手機剪貼簿同步（clip-bridge）快速開始
-  作者：啪啦本舖洛伊 Palahonpo.com
+  洛伊剪貼簿 啪啦本舖（快速開始）
+  作者：啪啦本舖洛伊 · https://palahonpo.com/clip/
 ==========================================
 
+【免費防盜賣聲明】
+本工具由 啪啦本舖洛伊（Palahonpo.com）完全免費開源製作，嚴禁商業轉賣或收費！
+如果您是花錢買來的代表遇到盜賣商，請立即要求退款並認明官網 palahonpo.com。
+
 【三步馬上開始用】
-1. 點兩下「clip-bridge.exe」啟動程式。
+1. 點兩下「洛伊剪貼簿 啪啦本舖.exe」啟動程式。
    （若 Windows 跳出藍色視窗「Windows 已保護您的電腦」，點「其他資訊」→「仍要執行」即可）
 2. 瀏覽器會自動打開設定頁，等約 5～10 秒亮綠燈出現 QR 條碼。
-3. 用手機相機掃條碼，選「這支手機改用網頁版」（最簡單），或照步驟裝好 iPhone 捷徑就能互傳文字和圖片！
+3. 用手機相機掃條碼，選「這支手機改用網頁版」（最簡單），或照步驟 1～4 裝好 iPhone 捷徑就能互傳文字和圖片！
 
 【三種模式怎麼選？】
 - 免費臨時連線（預設）：免買網址、免註冊，4G/5G 也能連，最適合新手與網頁版。
@@ -112,13 +117,13 @@ $quickStart = @"
 - 綁定自己的網址：有自己 Cloudflare 網域的進階玩家，設定頁輸入網址一鍵綁定。
 
 【貼心小提醒】
-- 關掉網頁後程式會在右下角系統匣繼續運作；想再叫出條碼，直接再點兩下 clip-bridge.exe 就行！
+- 關掉網頁後程式會在右下角系統匣繼續運作；想再叫出條碼，直接再點兩下 洛伊剪貼簿 啪啦本舖.exe 就行！
 - 設定頁跟右下角圖示右鍵都能直接勾選「開機自動啟動」。
 - 隱私與防毒驗證請看同資料夾的 SECURITY.md。
 "@
 [System.IO.File]::WriteAllText((Join-Path $bundleDir "快速開始.txt"), $quickStart, $utf8NoBom)
 
-$zipPath = Join-Path $root "dist\clip-bridge-portable-win64.zip"
+$zipPath = Join-Path $root "dist\$appDisplayName-免安裝版.zip"
 Write-Host "壓縮綠色免安裝懶人包：$zipPath …"
 Compress-Archive -Path $bundleDir -DestinationPath $zipPath -Force
 
@@ -136,13 +141,13 @@ if (-not $iscc) {
     }
 }
 
-$setupPath = Join-Path $root "dist\clip-bridge-Setup.exe"
+$setupPath = Join-Path $root "dist\$appDisplayName-安裝版.exe"
 if ($iscc) {
     Write-Host "使用 Inno Setup 編譯一鍵安裝檔：$setupPath …"
     & $iscc "/DMyAppVersion=$Version" (Join-Path $root "installer.iss")
     if ($LASTEXITCODE) { throw "Inno Setup 編譯失敗" }
 } else {
-    Write-Host "提醒：本機未安裝 Inno Setup 6，已略過 clip-bridge-Setup.exe（綠色懶人包已產出）。"
+    Write-Host "提醒：本機未安裝 Inno Setup 6，已略過 $appDisplayName-安裝版.exe（綠色懶人包已產出）。"
 }
 
 # 產出 SHA256SUMS.txt（供網友核對檔案完整性）

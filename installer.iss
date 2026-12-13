@@ -1,9 +1,9 @@
-﻿#define MyAppName "洛伊手機剪貼簿同步（啪啦本舖 Palahonpo.com）"
-#define MyAppShortName "洛伊手機剪貼簿同步"
-#define MyAppVersion "1.0.4"
+﻿#define MyAppName "洛伊剪貼簿 啪啦本舖"
+#define MyAppShortName "洛伊剪貼簿 啪啦本舖"
+#define MyAppVersion "1.0.5"
 #define MyAppPublisher "啪啦本舖洛伊 Palahonpo.com"
 #define MyAppURL "https://palahonpo.com/clip/"
-#define MyAppExeName "clip-bridge.exe"
+#define MyAppExeName "洛伊剪貼簿 啪啦本舖.exe"
 
 [Setup]
 AppId={{7E8B6E4A-2A74-4F1D-A5B2-9C7C8F6A1021}
@@ -18,7 +18,7 @@ DefaultGroupName={#MyAppShortName}
 DisableProgramGroupPage=yes
 PrivilegesRequired=lowest
 OutputDir=dist
-OutputBaseFilename=clip-bridge-Setup
+OutputBaseFilename=洛伊剪貼簿 啪啦本舖-安裝版
 SetupIconFile=clip-bridge.ico
 UninstallDisplayIcon={app}\{#MyAppExeName}
 Compression=lzma2/max
@@ -42,7 +42,7 @@ Name: "desktopicon"; Description: "在桌面建立捷徑（推薦，點兩下隨
 Name: "autostart"; Description: "開機時自動在背景啟動（省去每次手動打開）"; GroupDescription: "常用設定："; Flags: unchecked
 
 [Files]
-Source: "dist\clip-bridge\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs
+Source: "dist\洛伊剪貼簿 啪啦本舖\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs
 
 [Icons]
 Name: "{group}\{#MyAppShortName}"; Filename: "{app}\{#MyAppExeName}"
