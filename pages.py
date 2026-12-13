@@ -604,101 +604,154 @@ PHONE_HTML = """<!doctype html>
 .choice .opt-row{display:grid;gap:4px;padding:14px;border-radius:12px;background:var(--input);border:1px solid #ECE0D2}
 .choice .opt-row b{font-size:16px}
 .choice .btn{width:100%;margin-top:8px}
-.trig{display:grid;gap:14px}
-.trig h3{font-size:15px;font-weight:700;color:var(--ink-2);margin:0 0 6px}
+.step-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.step-badge{display:inline-flex;align-items:center;padding:3px 10px;border-radius:999px;font-size:12.5px;font-weight:700;
+  color:#FFFDF9;background:var(--primary);letter-spacing:.02em;flex:none}
+.step-head h2{margin:0;font-size:18px;line-height:1.3}
+.step-action{margin:10px 0 14px}
+.step-action .btn{width:100%}
+.val .where{display:inline-block;margin-bottom:4px;font-size:12.5px;font-weight:700;color:var(--primary);
+  background:var(--pill);padding:2px 8px;border-radius:6px}
+.hint-box{padding:10px 12px;border-radius:10px;background:#F6ECE0;border:1px solid #E5D4BF;
+  font-size:13.5px;color:var(--ink-2);line-height:1.6;margin:10px 0 12px}
+.trig{display:grid;gap:12px}
+.trig h3{font-size:15px;font-weight:700;color:var(--ink);margin:0 0 4px}
+.trig p{margin:0;font-size:14.5px;color:var(--ink-2);line-height:1.6}
+.toast{position:fixed;left:50%;bottom:max(18px,env(safe-area-inset-bottom));transform:translate(-50%,16px);
+  background:var(--ink);color:#FFFDF9;padding:10px 16px;border-radius:999px;font-size:14px;font-weight:600;
+  box-shadow:0 12px 30px rgba(42,27,18,.32);opacity:0;pointer-events:none;z-index:99;max-width:90vw;text-align:center;
+  transition:opacity 180ms var(--ease),transform 180ms var(--ease)}
+.toast.show{opacity:1;transform:translate(-50%,0)}
 </style></head>
 <body><div class="page">
 <header>__MARK__<h1>設定手機</h1></header>
-<p class="lead">設好之後按一下就同步：電腦會判斷這次是「手機 → 電腦」還是「電腦 → 手機」，傳反了 1 分鐘內再按一次就換方向。</p>
+<p class="lead">設好之後按一下就雙向同步：電腦會自動判斷這次是「手機 → 電腦」還是「電腦 → 手機」，傳反了 1 分鐘內再按一次就反轉。</p>
 <div class="stack">
   <section class="card" aria-labelledby="h-way">
-    <h2 id="h-way">選一種用法</h2>
+    <h2 id="h-way">先選一種用法</h2>
     <div class="choice">
-      <div class="opt-row"><b>iPhone：使用「剪貼簿」捷徑 __SC_BADGE__</b>
-        <span class="small">設在動作按鈕、背面輕點、控制中心或主畫面，按一下就同步，圖片還能直接存相簿。</span>
-        __SC_INSTALL__</div>
       <div class="opt-row"><b>Android，或不想設捷徑：用網頁版 __WEB_BADGE__</b>
-        <span class="small">這支手機會記住金鑰，之後打開網頁版按一下就同步，也可以加到主畫面。__LAN_WEB_NOTE__</span>
+        <span class="small">最省事！按下方按鈕會自動存好金鑰，之後打開網頁按一下就同步，下面步驟 1～4 通通不用做。__LAN_WEB_NOTE__</span>
         <button id="web" class="btn btn-primary" type="button">這支手機改用網頁版</button></div>
+      <div class="opt-row"><b>iPhone 推薦：安裝「洛伊剪貼簿」捷徑 __SC_BADGE__</b>
+        <span class="small">可以綁在動作按鈕、背面輕點或主畫面，按一下就同步，電腦圖片還能直接存進手機相簿。</span>
+        <a class="btn btn-secondary" href="#step-1">開始照步驟 1 → 4 設定捷徑 ↓</a></div>
     </div>
   </section>
 
-  <section class="card" aria-labelledby="h-vals">
-    <h2 id="h-vals">捷徑會用到這幾個值</h2>
-    <p class="small" style="margin:-4px 0 12px">點「複製」再回捷徑貼上。用網頁版的話不用管這裡。</p>
-    <div class="vals">
-      <div class="val"><div><div class="k">同步網址</div><div class="v">__SYNCWRAP__</div></div>
-        <button class="btn btn-secondary copy" type="button" data-copy="__SYNC__" data-name="同步網址" aria-label="複製同步網址">__COPY__<span>複製</span></button></div>
-      <div class="val"><div><div class="k">拿回網址</div><div class="v">__CLIPWRAP__</div></div>
-        <button class="btn btn-secondary copy" type="button" data-copy="__CLIP__" data-name="拿回網址" aria-label="複製拿回網址">__COPY__<span>複製</span></button></div>
-      <div class="val"><div><div class="k">標頭名稱</div><div class="v">key</div></div>
-        <button class="btn btn-secondary copy" type="button" data-copy="key" data-name="標頭名稱" aria-label="複製標頭名稱">__COPY__<span>複製</span></button></div>
-      <div class="val"><div><div class="k">金鑰</div><div class="v">__KEYMASK__</div></div>
-        <button class="btn btn-primary copy" type="button" data-copy="__KEY__" data-name="金鑰" aria-label="複製金鑰">__COPY__<span>複製</span></button></div>
+  <section class="card" id="step-1" aria-labelledby="h-s1">
+    <div class="step-head"><span class="step-badge">步驟 1 / 4</span><h2 id="h-s1">安裝並設定「電腦送回 先安裝」</h2></div>
+    <p class="small" style="margin:-4px 0 12px">這支捷徑負責幫你把電腦的內容抓回手機，裝好填完兩格放著就好。</p>
+    <ol class="how">
+      <li><span>點下方按鈕加入第一個捷徑：
+        <div class="step-action"><a class="btn btn-primary" href="__PULL_SC_URL__" target="_blank" rel="noopener">加入捷徑 ①「電腦送回 先安裝」</a></div>
+      </span></li>
+      <li><span>打開 iPhone「<b>捷徑</b>」App，點這張卡片右上角的 <b>⋯</b> 進入編輯，找到第 1 格「<b>取得 URL 的內容</b>」，點開它右邊的箭頭 <b>&gt;</b>。</span></li>
+      <li><span>方法（GET）跟標頭左邊的 <span class="code">key</span> <b>已經幫你填好了不用改</b>！只要按下面兩顆「複製」，分別貼到指定位置，再點右上角「<b>完成</b>」：</span></li>
+    </ol>
+    <div class="vals" style="margin-top:12px">
+      <div class="val"><div><span class="where">貼到藍色「URL」空白格</span><div class="k">拿回網址（/clip）</div><div class="v">__CLIPWRAP__</div></div>
+        <button class="btn btn-secondary copy" type="button" data-copy="__CLIP__" data-name="拿回網址" data-where="藍色 URL 空白格" aria-label="複製拿回網址">__COPY__<span>複製</span></button></div>
+      <div class="val"><div><span class="where">貼到「標頭 → key」右邊的文字格</span><div class="k">專屬金鑰</div><div class="v">__KEYMASK__</div></div>
+        <button class="btn btn-primary copy" type="button" data-copy="__KEY__" data-name="金鑰" data-where="標頭 key 右邊的文字格" aria-label="複製金鑰">__COPY__<span>複製</span></button></div>
     </div>
   </section>
 
-  <section class="card test" aria-labelledby="h-test">
-    <h2 id="h-test">先試一下連不連得到</h2>
+  <section class="card" id="step-2" aria-labelledby="h-s2">
+    <div class="step-head"><span class="step-badge">步驟 2 / 4</span><h2 id="h-s2">安裝並設定主捷徑「洛伊剪貼簿」</h2></div>
+    <p class="small" style="margin:-4px 0 12px">平常要同步就是點這一支！一樣只要填兩格就全部收工。</p>
+    <ol class="how">
+      <li><span>點下方按鈕加入主捷徑：
+        <div class="step-action"><a class="btn btn-primary" href="__MAIN_SC_URL__" target="_blank" rel="noopener">加入捷徑 ②「洛伊剪貼簿 Palahonpo.com」</a></div>
+      </span></li>
+      <li><span>打開「<b>捷徑</b>」App，點這張卡片右上角的 <b>⋯</b> 進入編輯，找到第 2 格「<b>取得 URL 的內容</b>」（在「取得剪貼板」下面），點開它右邊的箭頭 <b>&gt;</b>。</span></li>
+      <li><span>方法（POST）、標頭左邊的 <span class="code">key</span>、要求本文<b>都已經填好了不用改</b>！只要按下面兩顆「複製」，分別貼到指定位置，再點右上角「<b>完成</b>」：</span></li>
+    </ol>
+    <div class="vals" style="margin-top:12px">
+      <div class="val"><div><span class="where">貼到藍色「URL」空白格</span><div class="k">同步網址（/sync）</div><div class="v">__SYNCWRAP__</div></div>
+        <button class="btn btn-secondary copy" type="button" data-copy="__SYNC__" data-name="同步網址" data-where="藍色 URL 空白格" aria-label="複製同步網址">__COPY__<span>複製</span></button></div>
+      <div class="val"><div><span class="where">貼到「標頭 → key」右邊的文字格</span><div class="k">專屬金鑰（跟步驟 1 同一組）</div><div class="v">__KEYMASK__</div></div>
+        <button class="btn btn-primary copy" type="button" data-copy="__KEY__" data-name="金鑰" data-where="標頭 key 右邊的文字格" aria-label="複製金鑰">__COPY__<span>複製</span></button></div>
+    </div>
+    <div class="hint-box">檢查一下：步驟 1 貼的是結尾 <b>/clip</b> 的網址，步驟 2 貼的是結尾 <b>/sync</b> 的網址，兩邊的金鑰是同一組喔！</div>
+  </section>
+
+  <section class="card" id="step-3" aria-labelledby="h-s3">
+    <div class="step-head"><span class="step-badge">步驟 3 / 4</span><h2 id="h-s3">把捷徑綁成一鍵觸發（選用）</h2></div>
+    <p class="small" style="margin:-4px 0 12px">綁定對象記得選主捷徑「<b>洛伊剪貼簿 Palahonpo.com</b>」：</p>
+    <div class="trig">
+      <div><h3>有動作按鈕的 iPhone（15 Pro 以上）</h3>
+        <p>打開「<b>設定</b>」→「<b>動作按鈕</b>」→ 滑到「<b>捷徑</b>」→ 選「<b>洛伊剪貼簿 Palahonpo.com</b>」。</p></div>
+      <div><h3>所有 iPhone 都可用：背面輕點兩下</h3>
+        <p>打開「<b>設定</b>」→「<b>輔助使用</b>」→「<b>觸控</b>」→「<b>背面輕點</b>」→「<b>點兩下</b>」→ 滑到底下選「<b>洛伊剪貼簿 Palahonpo.com</b>」。</p></div>
+      <div><h3>放進控制中心或主畫面</h3>
+        <p>主畫面：在「捷徑」App 長按「<b>洛伊剪貼簿 Palahonpo.com</b>」→「<b>分享</b>」→「<b>加入主畫面</b>」。</p></div>
+    </div>
+  </section>
+
+  <section class="card test" id="step-4" aria-labelledby="h-s4">
+    <div class="step-head"><span class="step-badge">步驟 4 / 4</span><h2 id="h-s4">測試連線＆第一次執行權限</h2></div>
+    <ol class="how" style="margin-bottom:6px">
+      <li><span>第一次執行捷徑連到 <b>__HOST__</b> 時會跳詢問框：點「<b>永遠允許</b>」。</span></li>
+      <li><span>跳出「允許貼上」或「儲存到照片」詢問框時：點「<b>允許</b>」。如果每次都問，到「設定」→「App」→「捷徑」→「從其他 App 貼上」改成「<b>允許</b>」。</span></li>
+    </ol>
+    <p class="small" style="margin:2px 0 4px">也可以先點下面兩顆按鈕，直接測試這支手機連不連得到電腦：</p>
     <button id="test" class="btn btn-secondary" type="button">測試 手機 → 電腦</button>
     <button id="pull" class="btn btn-secondary" type="button">測試 電腦 → 手機</button>
     <p id="result" class="result" role="status" aria-live="polite"></p>
     <div id="peek" class="peek"></div>
   </section>
 
-  <section class="card" aria-labelledby="h-sc">
-    <h2 id="h-sc">建立「剪貼簿」捷徑</h2>
-    <ol class="how">
-      <li><span>打開<b>「捷徑」</b>App，點右上角的 <b>＋</b>。</span></li>
-      <li><span>在下方搜尋欄輸入 <span class="code">剪貼</span>，點<b>「取得剪貼板」</b>。</span></li>
-      <li><span>再搜尋 <span class="code">URL</span>，點<b>「取得 URL 的內容」</b>，點藍色的<b>「URL」</b>貼上同步網址。</span></li>
-      <li><span>點這個動作右邊的 <b>&gt;</b> 展開，把<b>「方法」</b>改成 <b>POST</b>。</span></li>
-      <li><span>在<b>「標頭」</b>點<b>「加入新標頭」</b>：鍵填 <span class="code">key</span>，文字貼上金鑰。</span></li>
-      <li><span><b>「要求本文」</b>選<b>「檔案」</b>，再點<b>「檔案」</b>那格，選<b>「剪貼板」</b>。</span></li>
-      <li><span class="opt"><b>（建議）</b>搜尋 <span class="code">通知</span> 加入<b>「顯示通知」</b>，內容維持<b>「URL 的內容」</b>，每次只會跳這一則。</span></li>
-      <li><span>搜尋 <span class="code">如果</span> 並點<b>「如果」</b>，藍色的輸入如果顯示<b>「檔案大小」</b>，點它把類型改成<b>「文字」</b>。</span></li>
-      <li><span>點藍色的<b>「條件」</b>選<b>「包含」</b>，再點<b>「文字」</b>輸入 <span class="code">放進手機</span>。</span></li>
-      <li><span>再搜尋 <span class="code">URL</span>，加入第二個<b>「取得 URL 的內容」</b>，按住拖到<b>「如果」</b>和<b>「否則」</b>中間。</span></li>
-      <li><span>點它藍色的<b>「URL」</b>，換成拿回網址，展開後在<b>「標頭」</b>加入 <span class="code">key</span> 和金鑰，<b>「方法」</b>維持 <b>GET</b>。</span></li>
-      <li><span>再搜尋 <span class="code">如果</span> 加入一個<b>「如果」</b>，拖到第二個<b>「取得 URL 的內容」</b>下面。點它藍色的輸入，換成第二個<b>「URL 的內容」</b>，再點一次「URL 的內容」，在清單裡點<b>「名稱」</b>，條件選<b>「包含」</b>，後面輸入 <span class="code">album</span>。</span></li>
-      <li><span>搜尋 <span class="code">相簿</span>，加入<b>「儲存到相簿」</b>，拖到裡面這個<b>「如果」</b>和它的<b>「否則」</b>中間。</span></li>
-      <li><span>搜尋 <span class="code">拷貝</span>，加入<b>「拷貝至剪貼板」</b>，拖到裡面這個<b>「否則」</b>和<b>「結束如果」</b>中間。</span></li>
-      <li><span>點最上面的名稱改成<b>「剪貼簿」</b>，返回後捷徑會自動儲存。</span></li>
-    </ol>
-    <p class="note">第 12 步要看「名稱」，不能只看類型「影像」，只看類型的話電腦給的文字也會被當成圖片拿去存相簿，貼上時還是手機原本的內容。第 12 到 14 步的動作也都要用第二個「URL 的內容」，不能是「捷徑輸入」或「剪貼板」。</p>
-    <p class="note">電腦的圖片會存進「照片」、文字放進剪貼簿，第一次存圖片時會問能不能加入照片，選允許。不想存進相簿就跳過第 12、13 步，把「拷貝至剪貼板」直接拖到第一個「否則」上面，再到電腦右下角圖示的選單取消「電腦的圖片存進手機相簿」。</p>
-    <p class="note">電腦剪貼簿是空的、或是密碼管理器複製的密碼時，不會傳到手機，通知會說明原因。</p>
-  </section>
-
-  <section class="card" aria-labelledby="h-trigger">
-    <h2 id="h-trigger">設定怎麼按</h2>
-    <div class="trig">
-      <div><h3>有動作按鈕的 iPhone</h3>
-        <p>打開<b>「設定」</b>→<b>「動作按鈕」</b>，滑到<b>「捷徑」</b>，選<b>「剪貼簿」</b>。</p></div>
-      <div><h3>沒有動作按鈕：背面輕點</h3>
-        <p>打開<b>「設定」</b>→<b>「輔助使用」</b>→<b>「觸控」</b>→<b>「背面輕點」</b>，點<b>「點兩下」</b>，在<b>「捷徑」</b>區選<b>「剪貼簿」</b>。</p></div>
-      <div><h3>也可以放在控制中心或主畫面</h3>
-        <p>控制中心：打開控制中心點左上角的 <b>＋</b>，加入控制項時搜尋<b>「捷徑」</b>，選<b>「剪貼簿」</b>。主畫面：在「捷徑」App 長按<b>「剪貼簿」</b>，選<b>「分享」</b>→<b>「加入主畫面」</b>。</p></div>
+  <details class="card">
+    <summary>
+      <div><span class="sum-title">進階：想自己從零手動建立捷徑？</span>
+        <span class="sum-note">已經照上方步驟 1～4 裝好現成捷徑的話，這裡完全不用打開</span></div>
+    </summary>
+    <div class="inner">
+      <div class="vals" style="margin-bottom:16px">
+        <div class="val"><div><div class="k">同步網址（POST）</div><div class="v">__SYNCWRAP__</div></div>
+          <button class="btn btn-secondary copy" type="button" data-copy="__SYNC__" data-name="同步網址" data-where="POST 的 URL 欄" aria-label="複製同步網址">__COPY__<span>複製</span></button></div>
+        <div class="val"><div><div class="k">拿回網址（GET）</div><div class="v">__CLIPWRAP__</div></div>
+          <button class="btn btn-secondary copy" type="button" data-copy="__CLIP__" data-name="拿回網址" data-where="GET 的 URL 欄" aria-label="複製拿回網址">__COPY__<span>複製</span></button></div>
+        <div class="val"><div><div class="k">標頭名稱（鍵）</div><div class="v">key</div></div>
+          <button class="btn btn-secondary copy" type="button" data-copy="key" data-name="標頭名稱" data-where="標頭的鍵欄" aria-label="複製標頭名稱">__COPY__<span>複製</span></button></div>
+        <div class="val"><div><div class="k">金鑰（值）</div><div class="v">__KEYMASK__</div></div>
+          <button class="btn btn-secondary copy" type="button" data-copy="__KEY__" data-name="金鑰" data-where="標頭 key 右邊的值" aria-label="複製金鑰">__COPY__<span>複製</span></button></div>
+      </div>
+      <ol class="how">
+        <li><span>打開<b>「捷徑」</b>App，點右上角的 <b>＋</b>。</span></li>
+        <li><span>搜尋 <span class="code">剪貼</span>，點<b>「取得剪貼板」</b>。</span></li>
+        <li><span>搜尋 <span class="code">URL</span>，點<b>「取得 URL 的內容」</b>，點藍色的<b>「URL」</b>貼上同步網址。</span></li>
+        <li><span>點動作右邊的 <b>&gt;</b> 展開，把<b>「方法」</b>改成 <b>POST</b>。</span></li>
+        <li><span>在<b>「標頭」</b>點<b>「加入新標頭」</b>：鍵填 <span class="code">key</span>，文字貼上金鑰。</span></li>
+        <li><span><b>「要求本文」</b>選<b>「檔案」</b>，再點<b>「檔案」</b>那格選<b>「剪貼板」</b>。</span></li>
+        <li><span class="opt"><b>（建議）</b>搜尋 <span class="code">通知</span> 加入<b>「顯示通知」</b>，內容維持<b>「URL 的內容」</b>。</span></li>
+        <li><span>搜尋 <span class="code">如果</span> 並點<b>「如果」</b>，輸入類型設為<b>「文字」</b>，條件選<b>「包含」</b>，文字輸入 <span class="code">放進手機</span>。</span></li>
+        <li><span>加入第二個<b>「取得 URL 的內容」</b>拖到<b>「如果」</b>和<b>「否則」</b>中間，URL 貼拿回網址，標頭加入 <span class="code">key</span> 和金鑰，方法維持 <b>GET</b>。</span></li>
+        <li><span>在下面加入內層<b>「如果」</b>，輸入設為第二個「URL 的內容」的<b>「名稱」</b>，條件選<b>「包含」</b>，輸入 <span class="code">album</span>。</span></li>
+        <li><span>在內層「如果」和「否則」中間放<b>「儲存到相簿」</b>；在「否則」和「結束如果」中間放<b>「拷貝至剪貼板」</b>。</span></li>
+      </ol>
     </div>
-  </section>
-
-  <section class="card" aria-labelledby="h-first">
-    <h2 id="h-first">第一次執行會問的事</h2>
-    <ol class="how">
-      <li><span>第一次連到 __HOST__ 時會問：選<b>「永遠允許」</b>。</span></li>
-      <li><span>會問能不能貼上：選<b>「允許」</b>。如果每次都問，到「設定」→「App」→「捷徑」→「從其他 App 貼上」改成<b>「允許」</b>。</span></li>
-    </ol>
-  </section>
+  </details>
 </div>
 <p class="foot">這個頁面 10 分鐘後失效。電腦要開著、右下角的同步程式要在執行，手機才連得到。</p>
 </div>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
 <script>
 (() => {
   const live = document.getElementById('result');
   const peek = document.getElementById('peek');
+  const toast = document.getElementById('toast');
+  let toastTimer = null;
   const COPY_LABEL = '複製', DONE_LABEL = '已複製';
   const OFFLINE = '連不到電腦：電腦可能關機、睡眠，或同步程式沒開。';
   const say = (cls, text) => { live.className = 'result ' + cls; live.textContent = text; };
+  function showToast(msg) {
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toast.classList.remove('show'), 2600);
+  }
   async function copyText(t) {
     try { await navigator.clipboard.writeText(t); return true; }
     catch (e) {
@@ -716,15 +769,15 @@ PHONE_HTML = """<!doctype html>
       if (!ok) { label.textContent = '請長按複製'; return; }
       document.querySelectorAll('.copy.done').forEach(b => { b.classList.remove('done'); b.querySelector('span').textContent = COPY_LABEL; });
       btn.classList.add('done'); label.textContent = DONE_LABEL;
-      peek.replaceChildren();
-      say('ok', '已複製' + btn.dataset.name + '，回捷徑貼上。');
+      const where = btn.dataset.where ? '，貼到「' + btn.dataset.where + '」' : '';
+      showToast('已複製' + btn.dataset.name + where);
     });
   });
   const key = document.querySelector('[data-name="金鑰"]').dataset.copy;
 
   document.getElementById('web').addEventListener('click', () => {
     try { localStorage.setItem('clip-bridge.key', key); }
-    catch (e) { say('bad', '這個瀏覽器不讓網頁存資料（可能開了無痕模式），請換一般模式再掃一次 QR。'); return; }
+    catch (e) { say('bad', '這個瀏覽器不讓網頁存資料（可能開了無痕模式），請換一般模式再掃一次 QR。'); showToast('無痕模式無法存金鑰，請換一般瀏覽器'); return; }
     location.href = '/app';
   });
 
@@ -813,20 +866,11 @@ def phone_setup(base_url: str, key: str) -> str:
         '進網頁版請改用底下的「貼上框」傳送；若想一鍵按網頁同步，在電腦切回「免費臨時連線」即可。'
         if is_http else ""
     )
-    sc_install = ""
-    if SHORTCUT_MAIN_URL and SHORTCUT_PULL_URL:
-        sc_install = (
-            f'<div style="display:grid;gap:8px;margin-top:8px">'
-            f'<a class="btn btn-secondary" href="{html.escape(SHORTCUT_PULL_URL, quote=True)}" target="_blank" rel="noopener">① 先安裝「電腦送回 先安裝」捷徑</a>'
-            f'<a class="btn btn-primary" href="{html.escape(SHORTCUT_MAIN_URL, quote=True)}" target="_blank" rel="noopener">② 再安裝「洛伊剪貼簿」主捷徑</a>'
-            f'<span class="small">兩個都裝好後點右上角「⋯」貼上兩個值就好：<br>'
-            f'• <b>電腦送回 先安裝</b>：貼上「<b>拿回網址（/clip）</b>」和「<b>金鑰</b>」<br>'
-            f'• <b>洛伊剪貼簿</b>：貼上「<b>同步網址（/sync）</b>」和「<b>金鑰</b>」</span></div>'
-        )
-
     return (PHONE_HTML.replace("__BASE__", BASE_CSS).replace("__PHONE__", PHONE_CSS)
             .replace("__SC_BADGE__", sc_badge).replace("__WEB_BADGE__", web_badge)
-            .replace("__LAN_WEB_NOTE__", lan_web_note).replace("__SC_INSTALL__", sc_install)
+            .replace("__LAN_WEB_NOTE__", lan_web_note)
+            .replace("__PULL_SC_URL__", html.escape(SHORTCUT_PULL_URL, quote=True))
+            .replace("__MAIN_SC_URL__", html.escape(SHORTCUT_MAIN_URL, quote=True))
             .replace("__SYNCWRAP__", wrap("/sync")).replace("__CLIPWRAP__", wrap("/clip"))
             .replace("__MARK__", ICON_MARK).replace("__COPY__", ICON_COPY)
             .replace("__SYNC__", html.escape(clean_base + "/sync", quote=True))
