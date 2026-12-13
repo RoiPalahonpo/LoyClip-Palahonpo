@@ -260,6 +260,7 @@ PC_HTML = """<!doctype html>
         <button id="repair" class="btn btn-secondary" type="button">重新產生條碼</button>
         <span class="small"><span id="countdown" class="countdown">—</span></span>
       </div>
+      <div id="auth-err" class="mode-msg bad" role="alert" style="margin-top:10px" hidden></div>
       <div id="mode-tip" class="mode-tip">正在準備免費臨時連線（約 5～10 秒），條碼出現後直接用手機相機掃描即可。</div>
     </section>
 
@@ -307,7 +308,7 @@ PC_HTML = """<!doctype html>
 (() => {
   const base = location.pathname.endsWith('/') ? location.pathname : location.pathname + '/';
   const $ = id => document.getElementById(id);
-  let expiresAt = 0, countAtPair = null, lastCount = 0, pairedBase = '', switching = false;
+  let expiresAt = 0, pairedBase = '', switching = false;
 
   const MODE_TIPS = {
     quick: '免費臨時連線：免買網址、免註冊，4G/5G 跟 Wi-Fi 都能連，用手機網頁版最順手。重開電腦後會換新條碼，手機重掃一下就好。',
@@ -345,8 +346,8 @@ PC_HTML = """<!doctype html>
       $('qr').querySelector('svg')?.remove();
       $('qr').insertAdjacentHTML('afterbegin', j.svg);
       expiresAt = Date.now() + j.seconds * 1000;
-      countAtPair = lastCount;
       ['s1','s2','s3'].forEach(id => $(id).classList.remove('done'));
+      $('auth-err').hidden = true;
     } catch (e) { setOffline(true); }
     $('qr').classList.remove('loading');
     tick();
@@ -453,8 +454,6 @@ PC_HTML = """<!doctype html>
       else showVeil('正在準備免費連線…<br>約 5～10 秒條碼會自動出現');
     }
 
-    lastCount = s.shortcut_count;
-    if (countAtPair === null) countAtPair = s.shortcut_count;
     $('count').textContent = s.count + ' 次';
     $('last').textContent = s.last_clip ? '上次 ' + fmt(s.last_clip.at) + '・' + (s.last_clip.summary || s.last_clip.chars + ' 字') : '還沒有';
     $('lastpull').textContent = s.last_pull ? '上次 ' + fmt(s.last_pull.at) + '・' + s.last_pull.summary : '還沒有';
@@ -470,9 +469,19 @@ PC_HTML = """<!doctype html>
     $('t-pull').checked = !!s.pull_enabled;
     $('t-album').checked = !!s.image_to_album;
 
-    if (s.pair_opened) $('s1').classList.add('done');
+    const synced = !!s.pair_synced;
+    $('s1').classList.toggle('done', !!(s.pair_opened || synced));
+    $('s2').classList.toggle('done', synced);
+    $('s3').classList.toggle('done', synced);
     $('s1-test').hidden = !s.setup_test_ok;
-    if (s.shortcut_count > countAtPair) { ['s1','s2','s3'].forEach(id => $(id).classList.add('done')); }
+
+    const ae = s.last_auth_error;
+    if (ae && !synced) {
+      $('auth-err').textContent = '剛剛收到手機連線但失敗（' + fmt(ae.at) + '・' + ae.reason + '）— 請確認手機兩支捷徑的標頭 key 都貼上最新金鑰，或重掃條碼。';
+      $('auth-err').hidden = false;
+    } else {
+      $('auth-err').hidden = true;
+    }
   }
 
   document.querySelectorAll('.mcard').forEach(btn => {
@@ -796,7 +805,7 @@ PHONE_HTML = """<!doctype html>
   document.getElementById('pull').addEventListener('click', async (ev) => {
     const b = ev.currentTarget; b.disabled = true; peek.replaceChildren(); say('', '讀取中…');
     try {
-      const r = await fetch('/clip', {headers: {'key': key}, cache: 'no-store'});
+      const r = await fetch('/clip', {headers: {'key': key, 'X-Clip-Source': 'setup-test'}, cache: 'no-store'});
       if (!r.ok) { say('bad', await r.text()); }
       else if (r.headers.get('X-Clip-Kind') === 'image') {
         const blob = await r.blob();

@@ -84,6 +84,9 @@ app_mod.use_data_dir(tmp)
 
 args = argparse.Namespace(headless=True, no_tunnel=True, autostart=False, data_dir=tmp)
 inst = app_mod.App(args)
+inst.state.on_clip = lambda _c: None
+inst.state.on_peek = lambda: {"kind": "empty"}
+inst.state.pc_snapshot = lambda: None
 inst.start_core()
 
 
@@ -130,6 +133,52 @@ try:
 
     code, body = req(pair_res["url"])
     ok("透過條碼網址開啟手機設定頁成功", code == 200 and "設定手機" in body and "此模式推薦" in body)
+
+    # 用錯誤金鑰打 /sync：必須 401、pair_synced 為 False、last_auth_error 有紀錄
+    r_bad = urllib.request.Request(
+        f"http://127.0.0.1:{inst._public_port}/sync",
+        data="wrong-key-test".encode("utf-8"),
+        headers={"key": "WRONG_KEY_000000", "Content-Type": "text/plain; charset=utf-8"},
+        method="POST",
+    )
+    try:
+        urllib.request.urlopen(r_bad, timeout=5)
+        bad_code = 200
+    except urllib.error.HTTPError as e:
+        bad_code = e.code
+    st_bad = json.loads(req(adm + "status")[1])
+    ok("錯誤金鑰回 401 且不會誤打勾（pair_synced=False，帶錯誤提示）",
+       bad_code == 401 and st_bad["pair_synced"] is False and (st_bad.get("last_auth_error") or {}).get("reason") == "金鑰不對",
+       str((bad_code, st_bad.get("pair_synced"), st_bad.get("last_auth_error"))))
+
+    # 改用正確金鑰打 /sync：200 且 pair_synced=True、錯誤提示自動清除
+    r_ok = urllib.request.Request(
+        f"http://127.0.0.1:{inst._public_port}/sync",
+        data="hello-right-key".encode("utf-8"),
+        headers={"key": inst.state.key, "Content-Type": "text/plain; charset=utf-8"},
+        method="POST",
+    )
+    with urllib.request.urlopen(r_ok, timeout=5) as resp:
+        ok_code = resp.status
+    st_ok = json.loads(req(adm + "status")[1])
+    ok("正確金鑰同步成功後才打勾並清除錯誤提示",
+       ok_code == 200 and st_ok["pair_synced"] is True and st_ok.get("last_auth_error") is None,
+       str((ok_code, st_ok.get("pair_synced"), st_ok.get("last_auth_error"))))
+
+    # 若後續第二支捷徑（GET /clip）用錯金鑰，也會立刻取消打勾並跳錯誤提示
+    r_bad_pull = urllib.request.Request(
+        f"http://127.0.0.1:{inst._public_port}/clip",
+        headers={"key": "WRONG_KEY_PULL"},
+        method="GET",
+    )
+    try:
+        urllib.request.urlopen(r_bad_pull, timeout=5)
+        bp_code = 200
+    except urllib.error.HTTPError as e:
+        bp_code = e.code
+    st_bp = json.loads(req(adm + "status")[1])
+    ok("GET /clip 用錯金鑰時會立刻取消打勾並回報金鑰錯誤",
+       bp_code == 401 and st_bp["pair_synced"] is False and (st_bp.get("last_auth_error") or {}).get("reason") == "金鑰不對")
 
     # 切換設定開關
     code, body = req(adm + "toggle", "POST", {"key": "notify", "value": False})

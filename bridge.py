@@ -199,6 +199,8 @@ class State:
         self.pair_token = None
         self.pair_expires = 0.0
         self.pair_opened_at = None
+        self.pair_synced = False
+        self.last_auth_error = None
         self.last_clip = None    # {"at": epoch, "chars": n, "kind": "text"|"image", "summary": "…"}
         self.last_pull = None    # 手機上次拿電腦剪貼簿：{"at": epoch, "summary": "…"}
         self.count = 0           # 這次啟動收到的總次數
@@ -239,6 +241,8 @@ class State:
             self.pair_token = None
             self.pair_expires = 0.0
             self.pair_opened_at = None
+            self.pair_synced = False
+            self.last_auth_error = None
         log.info("金鑰已更換，舊的捷徑會失效")
 
     def check_key(self, supplied) -> bool:
@@ -254,6 +258,8 @@ class State:
             self.pair_token = secrets.token_urlsafe(16)
             self.pair_expires = time.time() + PAIR_TTL
             self.pair_opened_at = None
+            self.pair_synced = False
+            self.last_auth_error = None
             self.setup_test_ok = False
             return self.pair_token
 
@@ -277,7 +283,7 @@ class State:
         with self.lock:
             return self.blocked.get(ip, 0) > time.time()
 
-    def record_fail(self, ip: str) -> None:
+    def record_fail(self, ip: str, auth_reason: str = "") -> None:
         now = time.time()
         with self.lock:
             if len(self.fails) > 2000:  # 防止被灌爆
@@ -290,6 +296,14 @@ class State:
                 lst = []
                 log.warning("來源 %s 錯太多次，先擋 15 分鐘", ip)
             self.fails[ip] = lst
+            if auth_reason:
+                self.pair_synced = False
+                self.last_auth_error = {"at": now, "reason": auth_reason}
+
+    def mark_pair_synced(self) -> None:
+        with self.lock:
+            self.pair_synced = True
+            self.last_auth_error = None
 
     # ---------- 收到剪貼簿 ----------
     def deliver(self, clip, from_setup_test: bool = False) -> None:
@@ -305,6 +319,8 @@ class State:
                 self.setup_test_ok = True
             else:
                 self.shortcut_count += 1
+                self.pair_synced = True
+                self.last_auth_error = None
 
     # ---------- 手機拿電腦剪貼簿 ----------
     def pull(self, web: bool = False):
@@ -571,6 +587,8 @@ class State:
                 "setup_test_ok": self.setup_test_ok,
                 "pair_seconds_left": pair_left,
                 "pair_opened": self.pair_opened_at is not None,
+                "pair_synced": self.pair_synced,
+                "last_auth_error": self.last_auth_error,
                 "now": now,
             }
 
@@ -886,10 +904,11 @@ class PublicHandler(_Base):
         """金鑰檢查（含錯太多次封鎖）。不通過時已經回應，呼叫端直接 return。"""
         ip = self._ip()
         if self.state.is_blocked(ip):
+            self.state.record_fail(ip, "金鑰連續錯誤已暫時封鎖")
             self.send_text(429, "嘗試太多次，請 15 分鐘後再試")
             return False
         if not self.state.check_key(self._supplied_key()):
-            self.state.record_fail(ip)
+            self.state.record_fail(ip, "金鑰不對")
             log.warning("金鑰不對（來源 %s）", ip)
             self.send_text(401, "金鑰不對：請在電腦右下角圖示開「手機設定」重新掃一次")
             return False
@@ -902,11 +921,18 @@ class PublicHandler(_Base):
             return self.send_text(403, f"電腦端關掉了「允許 {PC_TO_PHONE}」，要用請在電腦右下角圖示的選單打開")
         if self.state.on_pull is None:
             return self.send_text(503, "電腦端還沒準備好，請再試一次")
+        from_test = self.headers.get("X-Clip-Source") == "setup-test"
         try:
             kind, payload = self.state.pull(web=self.headers.get("X-Clip-Client") == "web")
         except Exception:
             log.exception("讀電腦剪貼簿失敗")
             return self.send_text(500, "電腦端讀剪貼簿失敗，請再試一次")
+        if kind in ("text", "image"):
+            if from_test:
+                with self.state.lock:
+                    self.state.setup_test_ok = True
+            else:
+                self.state.mark_pair_synced()
         if kind == "text":
             log.info("%s：%d 字", PC_TO_PHONE, len(payload))
             return self._send(200, payload.encode("utf-8"), "text/plain; charset=utf-8", {"X-Clip-Kind": "text"})
@@ -976,6 +1002,8 @@ class PublicHandler(_Base):
             except Exception:
                 log.exception("自動判斷時出錯%s", meta)
                 return self.send_text(500, say(NOTHING, "電腦端出錯了，已記錄下來"))
+            if code == 200:
+                self.state.mark_pair_synced()
             return self.send_text(code, text)
         try:
             clip = extract(body, ctype)
