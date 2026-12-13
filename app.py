@@ -165,6 +165,8 @@ def _pick_free_loopback_port(preferred: int) -> int:
     for port in (int(preferred), 0):
         try:
             with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as s:
+                if hasattr(socket, "SO_EXCLUSIVEADDRUSE"):
+                    s.setsockopt(socket.SOL_SOCKET, socket.SO_EXCLUSIVEADDRUSE, 1)
                 s.bind(("127.0.0.1", port))
                 return s.getsockname()[1]
         except OSError:
@@ -302,10 +304,10 @@ class App:
         self.state.on_setup_custom = self._api_setup_custom
         self.state.on_toggle_setting = self._api_toggle_setting
 
-        is_quick = self.cfg.get("connection_mode") == "quick"
+        mode = self.cfg.get("connection_mode", "quick")
         self.public, self.admin = bridge.make_servers(
             self.state, public_host=self._public_bind,
-            fallback_admin=True, fallback_public=is_quick,
+            fallback_admin=True, fallback_public=(mode in ("quick", "lan")),
         )
         self._public_port = self.public.server_address[1]
         self._admin_port = self.admin.server_address[1]
@@ -561,7 +563,7 @@ class App:
                 try:
                     self.public = bridge.make_public_server(
                         self.state, bind_host=want_bind,
-                        fallback_port=(mode == "quick"),
+                        fallback_port=(mode in ("quick", "lan")),
                     )
                 except OSError:
                     # 還原原本監聽，避免服務中斷

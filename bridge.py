@@ -22,6 +22,7 @@ import json
 import logging
 import re
 import secrets
+import socket
 import threading
 import time
 import unicodedata
@@ -1095,15 +1096,25 @@ class AdminHandler(_Base):
         return self.send_text(404, "not found")
 
 
+class _ExclusiveHTTPServer(ThreadingHTTPServer):
+    """在 Windows 停用 SO_REUSEADDR 並啟用 SO_EXCLUSIVEADDRUSE，避免與已執行程式默默搶到同一個 port。"""
+    allow_reuse_address = False
+
+    def server_bind(self):
+        if hasattr(socket, "SO_EXCLUSIVEADDRUSE"):
+            self.socket.setsockopt(socket.SOL_SOCKET, socket.SO_EXCLUSIVEADDRUSE, 1)
+        super().server_bind()
+
+
 def make_public_server(state: State, bind_host: str = "127.0.0.1", port: int = None, fallback_port: bool = False):
     pub = type("Pub", (PublicHandler,), {"state": state})
     want = int(state.cfg["public_port"] if port is None else port)
     try:
-        srv = ThreadingHTTPServer((bind_host, want), pub)
+        srv = _ExclusiveHTTPServer((bind_host, want), pub)
     except OSError:
         if not fallback_port:
             raise
-        srv = ThreadingHTTPServer((bind_host, 0), pub)
+        srv = _ExclusiveHTTPServer((bind_host, 0), pub)
     srv.daemon_threads = True
     return srv
 
@@ -1113,11 +1124,11 @@ def make_servers(state: State, public_host: str = "127.0.0.1",
     public = make_public_server(state, public_host, fallback_port=fallback_public)
     adm = type("Adm", (AdminHandler,), {"state": state})
     try:
-        admin = ThreadingHTTPServer(("127.0.0.1", int(state.cfg["admin_port"])), adm)
+        admin = _ExclusiveHTTPServer(("127.0.0.1", int(state.cfg["admin_port"])), adm)
     except OSError:
         if not fallback_admin:
             public.server_close()
             raise
-        admin = ThreadingHTTPServer(("127.0.0.1", 0), adm)
+        admin = _ExclusiveHTTPServer(("127.0.0.1", 0), adm)
     admin.daemon_threads = True
     return public, admin

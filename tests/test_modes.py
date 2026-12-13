@@ -140,6 +140,25 @@ try:
     code, body = req(adm + "mode", "POST", {"mode": "quick"})
     ok("切回 quick 模式成功且本機 /health 仍正常",
        code == 200 and req(f"http://127.0.0.1:{inst._public_port}/health")[0] == 200)
+
+    # 測試 Windows 連接埠占用退避（不可跟已執行程式搶同一個 port）
+    state2 = bridge.State(
+        {"public_port": inst._public_port, "admin_port": inst._admin_port, "connection_mode": "quick", "max_bytes": 1024},
+        tmp / ".clip_key_2", lambda _c: None,
+    )
+    pub2, adm2 = bridge.make_servers(state2, fallback_admin=True, fallback_public=True)
+    try:
+        t_adm2 = threading.Thread(target=adm2.serve_forever, daemon=True)
+        t_adm2.start()
+        ok("占用同一 port 時不會搶綁，會自動退避到新空閒 port",
+           pub2.server_address[1] != inst._public_port and adm2.server_address[1] != inst._admin_port,
+           f"pub2={pub2.server_address[1]} adm2={adm2.server_address[1]}")
+        c2, b2 = req(f"http://127.0.0.1:{adm2.server_address[1]}/{state2.admin_token}/")
+        ok("退避後的新設定頁可正常回傳 200（不會跳 not found）", c2 == 200 and "第一步：選擇連線方式" in b2)
+    finally:
+        adm2.shutdown()
+        adm2.server_close()
+        pub2.server_close()
 finally:
     inst.stop_core()
 
