@@ -1,4 +1,4 @@
-#define MyAppName "手機剪貼簿同步 (clip-bridge)"
+﻿#define MyAppName "手機剪貼簿同步 (clip-bridge)"
 #define MyAppShortName "手機剪貼簿同步"
 #define MyAppVersion "1.0.0"
 #define MyAppPublisher "啪啦本舖洛伊 Palahonpo.com"
