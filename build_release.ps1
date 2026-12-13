@@ -123,7 +123,7 @@ $quickStart = @"
 "@
 [System.IO.File]::WriteAllText((Join-Path $bundleDir "快速開始.txt"), $quickStart, $utf8NoBom)
 
-$zipPath = Join-Path $root "dist\$appDisplayName-免安裝版.zip"
+$zipPath = Join-Path $root "dist\LoyClip-Palahonpo-Portable.zip"
 Write-Host "壓縮綠色免安裝懶人包：$zipPath …"
 Compress-Archive -Path $bundleDir -DestinationPath $zipPath -Force
 
@@ -141,13 +141,13 @@ if (-not $iscc) {
     }
 }
 
-$setupPath = Join-Path $root "dist\$appDisplayName-安裝版.exe"
+$setupPath = Join-Path $root "dist\LoyClip-Palahonpo-Setup.exe"
 if ($iscc) {
     Write-Host "使用 Inno Setup 編譯一鍵安裝檔：$setupPath …"
     & $iscc "/DMyAppVersion=$Version" (Join-Path $root "installer.iss")
     if ($LASTEXITCODE) { throw "Inno Setup 編譯失敗" }
 } else {
-    Write-Host "提醒：本機未安裝 Inno Setup 6，已略過 $appDisplayName-安裝版.exe（綠色懶人包已產出）。"
+    Write-Host "提醒：本機未安裝 Inno Setup 6，已略過 LoyClip-Palahonpo-Setup.exe（綠色懶人包已產出）。"
 }
 
 # 產出 SHA256SUMS.txt（供網友核對檔案完整性）

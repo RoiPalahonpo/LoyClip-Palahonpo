@@ -57,8 +57,8 @@ Select-String -Path *.py -Pattern "https?://"
 每次發布在 GitHub Releases 都會附上 `SHA256SUMS.txt`。下載後可在 PowerShell 執行下面指令比對指紋是否完全一致：
 
 ```powershell
-Get-FileHash ".\洛伊剪貼簿 啪啦本舖-安裝版.exe" -Algorithm SHA256
-Get-FileHash ".\洛伊剪貼簿 啪啦本舖-免安裝版.zip" -Algorithm SHA256
+Get-FileHash ".\LoyClip-Palahonpo-Setup.exe" -Algorithm SHA256
+Get-FileHash ".\LoyClip-Palahonpo-Portable.zip" -Algorithm SHA256
 ```
 
 隨附的 `cloudflared.exe` 為 Cloudflare 官方原版未修改檔案，可把它的 SHA-256 與 [Cloudflare cloudflared 官方 Releases](https://github.com/cloudflare/cloudflared/releases) 逐字比對。
